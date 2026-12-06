@@ -1,0 +1,10 @@
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\artifacts\build\RE4_UHD_BIN_MERGE.exe.config
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\artifacts\build\RE4_UHD_BIN_MERGE.exe
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\artifacts\build\RE4_UHD_BIN_MERGE.pdb
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\src\obj\Release\net48\RE4_UHD_BIN_MERGE.csproj.AssemblyReference.cache
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\src\obj\Release\net48\RE4_UHD_BIN_MERGE.GeneratedMSBuildEditorConfig.editorconfig
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\src\obj\Release\net48\RE4_UHD_BIN_MERGE.AssemblyInfoInputs.cache
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\src\obj\Release\net48\RE4_UHD_BIN_MERGE.AssemblyInfo.cs
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\src\obj\Release\net48\RE4_UHD_BIN_MERGE.csproj.CoreCompileInputs.cache
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\src\obj\Release\net48\RE4_UHD_BIN_MERGE.exe
+D:\SteamLibrary\steamapps\common\Resident Evil 4\RE4 MODDING\#7 Re4-UHD [SLD FILE]\BY YAMENI\Re4UhdToolkit\src\obj\Release\net48\RE4_UHD_BIN_MERGE.pdb

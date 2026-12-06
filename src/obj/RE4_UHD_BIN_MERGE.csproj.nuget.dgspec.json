@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "restore": {
+    "D:\\SteamLibrary\\steamapps\\common\\Resident Evil 4\\RE4 MODDING\\#7 Re4-UHD [SLD FILE]\\BY YAMENI\\Re4UhdToolkit\\src\\RE4_UHD_BIN_MERGE.csproj": {}
+  },
+  "projects": {
+    "D:\\SteamLibrary\\steamapps\\common\\Resident Evil 4\\RE4 MODDING\\#7 Re4-UHD [SLD FILE]\\BY YAMENI\\Re4UhdToolkit\\src\\RE4_UHD_BIN_MERGE.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "D:\\SteamLibrary\\steamapps\\common\\Resident Evil 4\\RE4 MODDING\\#7 Re4-UHD [SLD FILE]\\BY YAMENI\\Re4UhdToolkit\\src\\RE4_UHD_BIN_MERGE.csproj",
+        "projectName": "RE4_UHD_BIN_MERGE",
+        "projectPath": "D:\\SteamLibrary\\steamapps\\common\\Resident Evil 4\\RE4 MODDING\\#7 Re4-UHD [SLD FILE]\\BY YAMENI\\Re4UhdToolkit\\src\\RE4_UHD_BIN_MERGE.csproj",
+        "packagesPath": "C:\\Users\\BOTATO\\.nuget\\packages\\",
+        "outputPath": "D:\\SteamLibrary\\steamapps\\common\\Resident Evil 4\\RE4 MODDING\\#7 Re4-UHD [SLD FILE]\\BY YAMENI\\Re4UhdToolkit\\src\\obj\\",
+        "projectStyle": "PackageReference",
+        "configFilePaths": [
+          "C:\\Users\\BOTATO\\AppData\\Roaming\\NuGet\\NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net48"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net48": {
+            "framework": "net48",
+            "targetAlias": "net48",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "11.0.100"
+      },
+      "frameworks": {
+        "net48": {
+          "framework": "net48",
+          "targetAlias": "net48",
+          "dependencies": {
+            "Microsoft.NETFramework.ReferenceAssemblies": {
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[1.0.3, )",
+              "autoReferenced": true
+            }
+          },
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\11.0.100\\RuntimeIdentifierGraph.json"
+        }
+      },
+      "runtimes": {
+        "win-x86": {
+          "#import": []
+        }
+      }
+    }
+  }
+}
