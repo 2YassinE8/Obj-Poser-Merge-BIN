@@ -1,110 +1,70 @@
-# AGENTS.md - project guide for AI agents and new contributors
+# AGENTS.md - guide for AI assistants and contributors
 
-Read this file first. It describes **what ObjPoser is, how the code is organised, the conventions you must respect, and how to build / test / extend it**. (`CLAUDE.md` simply points here.)
+Read this first. It explains what the project is, how it is laid out, how to build and test it without Windows, and what not to break.
 
-> Provenance: this entire code base was written by an AI (Claude Sonnet 5.5, Anthropic) for the project owner **YEMENI-modder**, who directed the work and did all the testing. Keep the credits in `README.md`, `README.ar.md` and the About dialog (`UI.cs`, `AboutDialog`) accurate if you change them.
+## What this is
+**RE4 UHD BIN + TPL Merge Tool** (repo: `YEMENI-modder/Re4UhdBinMerge`). A Windows tool for the Resident Evil 4 (2007 PC, "UHD" mod format) that merges several model parts (body, head, neck, hands, head cover ...) - each a `.BIN` mesh with a `.TPL` texture table - into ONE `.BIN` + ONE `.TPL` that the game can load as a single model.
+Only the **UHD** BIN/TPL format is supported. Not the original/Wii/PS formats.
 
-## 1. What it is
-**ObjPoser** is a Windows desktop tool (C#, WinForms, **.NET Framework 4.8**, single exe, no NuGet packages). Input: a Wavefront `.obj` of a humanoid standing in a **T-Pose**. The tool fits a 69-joint skeleton to the mesh automatically, skins the mesh, lets the user choose / edit poses (every joint incl. fingers, toes, face), previews the result and exports a posed `.obj` (or a rigged `.glb`). It can also restore a posed OBJ to its T-Pose, and render screenshots of all poses.
+- Target: C# on **.NET Framework 4.8**, WinForms, single `.exe`, no NuGet packages (all libraries are vendored in `src/Lib/`).
+- Authorship: the code was written entirely by Claude Sonnet 5.5 (Anthropic); the owner (YEMENI-modder) did the testing and direction. Keep the MIT license and the credits.
 
-The owner mainly uses it on *Resident Evil 4* character models (low-poly, 3-5k vertices, Y-up, duplicated vertices at UV seams). Never commit game assets.
+## Layout
+| Path | Purpose |
+|---|---|
+| `src/` | **all C# code and the csproj** (`src/RE4_UHD_BIN_MERGE.csproj`); the files below are inside it |
+| `Program.cs` | entry point: GUI when no args or `--gui`, otherwise command line (recipe or `-o out parts...`) |
+| `BinMerger.cs` | **the core**: `BinMerger.Merge(parts, output, options, log)` -> `MergeResult`. No UI code here |
+| `Recipe.cs` | read/write `.merge.txt` recipes (`Output`, `Part: bin, tpl[, bone=N]`, options, `Textures`) |
+| `Preview.cs` | `MeshData` + `BinPreview.Load(bin, tpl)`: triangles, UVs, per-material texture ids; OBJ export |
+| `PreviewControl.cs` | software z-buffer 3D viewer (no GPU/OpenGL), mip-mapped bilinear texturing, opacity alpha-test |
+| `TextureStore.cs` | finds/decodes DDS and TGA (`{id:0000}.dds\|tga`, or `{pack:00000000}/...`), builds mips |
+| `MainForm.cs` | the whole window (built in code, no designer) |
+| `Lib/` (in `src/`) | vendored MIT libraries - see `THIRD_PARTY_LICENSES.md`. Do not edit except to fix real bugs |
+| `Examples/` | sample recipes (game files are NOT in the repo) |
+| `docs/` | screenshots + sample merge reports |
+| `.github/workflows/build.yml` | CI: builds on Windows, uploads zip, attaches it to a release on `v*` tags |
 
-## 2. Repository map
-```
-src/Core.cs        Xf (3x3 + translation), Material, ObjData (OBJ parser + restore metadata), AxisMap (up/front detection), Analysis (T-Pose check)
-src/Skeleton.cs    Skeleton: joint table (names, parents, mirror, groups, palm frames) + Build() = fit joints to the mesh
-src/Pose.cs        Pose (rotations + translations per joint), presets, hand presets, face expressions, JSON, mirror, lerp
-src/Skinner.cs     Skinner: skin weights (weld, distance weights, smoothing, top-4) + LBS / DQS posing + normals
-src/Export.cs      AppInfo (version/author/repo), ObjExporter, ObjRestore, GlbExporter
-src/Textures.cs    TextureLoader (TGASharpLib, DDSReaderSharp, System.Drawing) and file lookup for .mtl map_Kd
-src/UI.cs          Program.Main, Viewport (software renderer), BatchDialog, JointPicker, AboutDialog, MainForm
-src/ThirdParty/    TGASharpLib.cs, DDSReaderSharp.cs (MIT, unmodified, with their licenses)
-src/ObjPoser.csproj  classic csproj, net48, lists the Compile items (add new files here AND in build.bat AND in the CI/test commands if needed)
-tests/CoreSelfTest.cs  console self-test (exit code 0 = pass)
-samples/sample_tpose.obj  synthetic box figure used by the CI self-test
-poses/             extra poses as *.json (+ preview PNGs, README) loaded by the program at start-up; copied next to the exe
-tools/PoseGen.cs   developer tool that solves / writes / renders those pose files (never commit the test model)
-.github/workflows/build.yml  CI: msbuild + self-test + zip artifact; release on tag v*
-assets/icon.ico    application icon (white T-Pose figure on blue)
-docs/images/       README screenshots
-```
-`UI.cs` is intentionally one file. Core classes have **no UI dependency** (only `System.Drawing` is referenced by `Core`-adjacent code through `Textures.cs`/`UI.cs`; `Core.cs`, `Skeleton.cs`, `Pose.cs`, `Skinner.cs`, `Export.cs` compile as a console library).
+## How the merge works (BinMerger.cs)
+1. Read every part (BIN + TPL) with JADERLINK's decoders (`UhdBinDecoder`, `UhdTplDecoder`).
+2. **TPL**: textures of all parts are put in one list; identical entries (same PackID + TextureID) are joined. Each material's `diffuse_map` / `opacity_map` index is remapped (`0xFF` = no texture). A material can only address 0-254, so more than 255 textures triggers a warning.
+3. **Bones**: the FIRST ticked part defines the skeleton; bones are matched by BoneID. A rigid part (no weights) gets a fixed bone (`bone=N` in the recipe, GUI "Rigid bone...") when other parts are weighted.
+4. **Weight maps**: combined; the base game accepts at most 255 maps. With `LimitWeightMaps` the weights are rounded in steps until they fit (small skinning change). Turn off only for the Qingsheng DLL.
+5. Materials that become identical are joined (`MergeSameMaterials`); `TransparentLast` puts materials with an opacity map at the end.
+6. Writes BIN + TPL + a text report (+ optional `_preview.obj`), then **reads the files back** to verify. Keep that verification.
 
-## 3. Conventions you MUST keep
-### Coordinate system ("working space")
-- **Y up, +Z = front (face direction), +X = the character's LEFT**, right-handed.
-- Files are converted with `AxisMap` (3x3 signed permutation, rows = left, up, front expressed in file coordinates). `AxisMap.Detect` guesses it (thinnest axis = depth, symmetry test for lateral vs up, arm band for up sign, foot position for front sign). `ToWork` / `FromWork` convert; the exporter converts back so the output OBJ is in the original coordinates.
-- Everything in `Skeleton`, `Pose`, `Skinner` works in working space. Heights are normalised with `Skeleton.H` (mesh height).
+## Build
+Windows / CI: `dotnet build src/RE4_UHD_BIN_MERGE.csproj -c Release` (needs the .NET SDK; the csproj targets `net48`, `UseWindowsForms`, `LangVersion latest`).
 
-### Skeleton (69 joints, defined once in the static constructor of `Skeleton`)
-Order matters (a parent always comes before its children):
-`Hips, Spine, Chest, Neck, Head, Jaw, L/R Eye, L/R Eyelid, L/R Brow, Nose, L/R Mouth` then for each side `Clavicle, UpperArm, ForeArm, Hand, (Thumb|Index|Middle|Ring|Pinky)1..3` then for each side `Thigh, Shin, Foot, Toe1..Toe5`.
-- Always refer to joints **by name**: `Skeleton.Idx("L UpperArm")`. Never hard-code indices.
-- `Skeleton.Mirror[i]` = opposite-side joint (self for centre joints). `Skeleton.Group[i]` drives the UI joint picker. `Skeleton.HasFrame[i]` is true for Hand / finger / toe joints.
-- Instance data from `Skeleton.Build`: `Pos[j]` (rest joint position), `End[j]` (segment end used for skin weights), `Radius[j]`, `Frame[j]`.
-- **Pitfall:** `End[j]` is usually an *alias of the child's `Pos` array* (so moving a joint with `ApplyOffsets` moves the parent's segment end). `OwnEnd[j]` marks ends that are separate arrays (leaf joints). All `Pos[]` must be assigned **before** the `End[]` pass (a bug here produced null ends once).
-- Face and finger positions are estimated from head / hand geometry; hand orientation (`PalmsForward`) is auto-detected (flat hand extent) and can be forced from the Rig tab.
+### Build and test on Linux (how the author's AI did it)
+- Mono's `mcs` CANNOT compile this code (it fails on tuple arrays in the JADERLINK library). Use Roslyn from the .NET SDK against Mono's 4.8 reference assemblies:
+  ```bash
+  apt-get install -y dotnet-sdk-8.0 mono-devel libmono-system-windows-forms4.0-cil libgdiplus xvfb imagemagick
+  REF=/usr/lib/mono/4.8-api
+  dotnet /usr/lib/dotnet/sdk/*/Roslyn/bincore/csc.dll -nologo -langversion:latest -target:winexe -out:RE4_UHD_BIN_MERGE.exe \
+    -noconfig -nostdlib -r:$REF/mscorlib.dll -r:$REF/System.dll -r:$REF/System.Core.dll -r:$REF/System.Drawing.dll \
+    -r:$REF/System.Windows.Forms.dll -r:$REF/Facades/System.Runtime.dll -r:$REF/Facades/System.ValueTuple.dll $(find src -name "*.cs")
+  ```
+- CLI test: `mono RE4_UHD_BIN_MERGE.exe Examples/em15_female.merge.txt` (needs the game's `em15_*.BIN/TPL` next to the recipe).
+- GUI test + screenshot: `Xvfb :99 &`, `DISPLAY=:99 mono RE4_UHD_BIN_MERGE.exe --gui recipe.merge.txt --auto-merge --show-merged`, then `import -window root shot.png`.
+- Mono draws WinForms with different fonts than Windows; leave room in layouts (buttons use `AutoSize`).
 
-### Pose format
-- `Pose.Rot[j]` = Euler degrees, matrix `R = Rx * Ry * Rz` (**Z applied first**), in the *parent's rest-aligned frame* (the T-Pose rest frame has all joint axes aligned with the world axes).
-- Joints with a palm frame (`HasFrame`: hands, fingers, toes) use `localRot = F * R * F^T`, where `F` = `Skeleton.Frame[j]` (columns = canonical axes in world coordinates: **X along the bone, Z = curl axis (positive curls toward the palm), Y = Z x X**). So for every finger/toe **Z = curl**. Frames are built with `MakeFrame(boneDir, palmNormal)` (palm down: n = -Y; palms forward: n = +Z; toes: bone +Z, n = -Y).
-- `Pose.Trans[j]` = translation of the joint in the parent's frame, as a **fraction of body height**. The Hips translation moves the whole body.
-- `Snap` = move the posed mesh so its lowest vertex touches the original floor; `LiftH` = extra lift (fraction of H).
-- **Mirror** (`Pose.Mirrored`): swap `Skeleton.Mirror` partners; rotations `(x,-y,-z)` for normal joints and `(-x,-y,z)` for `HasFrame` joints; translations `(-x,y,z)`. `Pose.MirrorRot(j, rot)` does one joint (used by "Symmetric edit").
-- JSON (`ToJson` / `FromJson`): joint rotations and translations **by joint name**; zero joints are omitted; unknown / missing joints are ignored, so old files stay loadable.
-- Typical arm numbers (left arm): `UpperArm Z -72..-86` = arm hanging down; forearm *bend forward* = `ForeArm Y` negative on the left (positive on the right); legs: `Thigh X -90` raises the leg forward, `Shin X +90` folds the knee.
+## Conventions and gotchas
+- Keep `BinMerger` free of UI code; the GUI and the CLI both call it.
+- WinForms layout is code-only. `Dock`: add the `Fill` control first, then the edge controls.
+- Preview UVs: `v = 0` is the TOP row of the texture (OBJ export writes `1 - v`).
+- Textures are only for the preview; the merge never reads or writes texture files.
+- Supported texture formats: DXT1-5 and uncompressed DDS, TGA. DX10-header DDS (BC7 ...) is not supported by DDSReaderSharp.
+- **Never commit game assets** (`*.BIN`, `*.TPL`, `*.dds`, `*.tga`); `.gitignore` blocks them. Screenshots are fine.
+- Not tested yet: loading the merged model inside the game, and merges of enemies other than Leon (pl08) and em15.
 
-### Skinning (`Skinner`)
-1. Weld vertices with identical positions (UV / normal seams) -> one weight vector per position.
-2. Weight of joint `j` = `1 / (s^3 + 0.02)`, `s = distanceToSegment(Pos[j], End[j]) / Radius[j]`, normalised.
-3. Optional Laplacian smoothing (`smoothIters`, default 3) over the welded mesh graph.
-4. Keep the top 4 influences per vertex (`BIdx`, `BW`).
-5. `Apply(pose)`: forward kinematics `G[j] = G[parent] * T(offset + Trans*H) * LocalRot`, then LBS or DQS (dual quaternions, hemisphere-aligned) of `G[j] * T(-Pos[j])`, then ground snap. `SkinNormal` transforms normals consistently.
+## Ideas for contributors
+Rigid-part bone picker in the preview, drag-sort in the list, more enemies in the examples, DX10 DDS support, a headless "render PNG" CLI option.
 
-### OBJ export / restore
-- `ObjExporter.Save` **copies every line of the source file** and only rewrites `v` and `vn` lines (extra `v` components such as vertex colours are kept). Faces, `vt`, `usemtl`, groups are untouched. Output line endings are `\n`.
-- Normals: each `vn` is skinned with the weights of the first vertex that references it (`ObjData.NormalSrc`).
-- **Restore data**: with `embedRestore = true` the file starts with `# OBJPOSER-META ObjPoser <version> pose=<name>` followed by `# OBJPOSER-V <chunk>` lines (and `# OBJPOSER-VN <chunk>` if normals exist). The payload = original `v` (and `vn`) as little-endian float32 xyz, Deflate-compressed, Base64, split in 3000-char chunks. `ObjData.Load` collects it into `RestV` / `RestVN` (only if the count matches the vertex count); `ObjData.ApplyRestMeta()` swaps it in. `ObjRestore.Restore` rewrites a file with the original `v`/`vn` (from the embedded data, or from a reference OBJ with the same vertex count) and strips all `# OBJPOSER-` lines. Re-exporting never duplicates metadata.
-- Restore is exact to float32 precision (~1e-6). It cannot un-pose files posed by other software.
-
-### GLB export (`GlbExporter`)
-glTF 2.0 binary: one mesh (rest/T-Pose geometry, expanded to unique (position, uv) pairs), one skin with all joints (inverse bind matrices = translation by `-Pos[j]`), `JOINTS_0` ushort x4, `WEIGHTS_0` float x4, `POSITION`, `NORMAL`, optional `TEXCOORD_0` (v flipped). Mode 1 (`animation=false`): pose baked into the joint node rotations/translations (root also gets the ground-snap `dy`). Mode 2 (`animation=true`): rest nodes + one 1-second animation T-Pose -> pose. Output is in working space (Y-up, +Z front). No materials/textures yet.
-
-### UI architecture (`UI.cs`)
-- `Viewport` is a **software renderer** on GDI+ (painter's algorithm, flat shading, optional per-triangle textured fill via `DrawImage` + clip, ghost mesh, floor grid, skeleton overlay). `PaintScene(g, w, h, drag)` draws to any Graphics; `Capture(...)` renders to a Bitmap (used for thumbnails and "Screenshots of all poses"). While dragging it draws at most 12000 triangles.
-- `MainForm` owns the model (`ObjData`, rest vertices, `Skinner`), the current pose `cur`, `basePose` (for blend), `undo`/`redo` stacks of cloned `Pose`s (push before every edit; trackbars push on `MouseDown`), the pose gallery (`ListView` + thumbnails), menu / toolbar / status bar, and all actions (`OnOpen`, `OnExport`, `OnExportGlb`, `OnRestore`, `OnShotAll`, `OnBatch`...).
-- `JointPicker` = group combo + joint combo (filters `Skeleton.Group`).
-- `internal` test hooks at the end of `MainForm` (`TestView`, `TestSelectPose`, `TestPickJoint`, `TestSelectTab`) and public `LoadFile(path, interactive)` / `ShotAll(dir, interactive)` exist for automated UI tests.
-- Rig edits (joint offsets, hand orientation, smoothing, DQS) rebuild the `Skinner` (`RebuildSkinner`), debounced by a timer for sliders.
-
-## 4. Build, test, run
-```
-# Windows (no Visual Studio)           build.bat
-# Visual Studio / MSBuild              msbuild src\ObjPoser.csproj /p:Configuration=Release
-# Mono (Linux / macOS)
-mcs -target:winexe -sdk:4.5 -r:System.Windows.Forms.dll -r:System.Drawing.dll -win32icon:assets/icon.ico -out:ObjPoser.exe src/*.cs src/ThirdParty/*.cs
-# Self-test (core only, exit code 0 = pass)
-mcs -out:selftest.exe tests/CoreSelfTest.cs src/Core.cs src/Skeleton.cs src/Pose.cs src/Skinner.cs src/Export.cs && mono selftest.exe samples/sample_tpose.obj
-```
-**Headless UI test on Linux** (how the screenshots in `docs/images` were produced): `apt-get install mono-mcs mono-devel xvfb libgdiplus imagemagick`, write a tiny harness that references the same sources with its own `Main` (`-main:YourClass`), create `MainForm`, call `LoadFile`, `TestSelectPose`, `ShotAll`, and run with `xvfb-run`. Take real window screenshots with `import -window root out.png` (inside the same `xvfb-run` session). Under Mono, `Form.DrawToBitmap` returns an empty form but `Control.DrawToBitmap` on the viewport and `Viewport.Capture` work.
-
-What was verified automatically: axis detection on rotated / flipped copies of a real model; all poses finite in LBS and DQS; GLB skinning re-computed in numpy matches the C# result to ~2e-6 (pose-baked and animation); OBJ restore exact to ~1e-6; UI flows under Xvfb. **Not verified: a real Windows run** (the maintainers' own testing covers that).
-
-## 5. Coding rules
-- Target **C# 5-compatible syntax** (the code is compiled with both `csc` and Mono `mcs`): no `?.`, `nameof`, string interpolation, tuples, expression-bodied members, `out var`.
-- No new dependencies. Third-party code only as bundled, license-preserving MIT source in `src/ThirdParty/` + an entry in `THIRD_PARTY_NOTICES.md` and both READMEs.
-- Keep UI code free of heavy logic: put algorithms in the core files so they stay testable by `tests/CoreSelfTest.cs`.
-- Numbers in poses are degrees; translations are fractions of body height; positions are in the model's own units.
-- Performance budget: `Skinner` construction is O(vertices x joints); it must stay interactive for ~50k vertices. Thumbnails are skipped above 40000 triangles.
-
-## 6. How to extend
-- **Add a preset pose**: add a `Pose` in `Pose.BuildPresets()` using `Set("Joint Name", x, y, z)`, `Hand("L"|"R", kind)`, `Curl(...)`, `Expression(...)`. Append to the list (order = gallery order). Keep names unique. Verify visually with the headless harness (`ShotAll`). To solve arm poses numerically (like Facepalm), run a coordinate-descent on `Skinner.ComputeG` and compare a hand joint position / direction with a target, then hard-code the angles.
-- **Add an extra pose (no code)**: put a `*.json` pose file (see "Pose format") in `poses/`; `MainForm` loads the folder at start-up with `Pose.LoadFolder` (appended after the built-in presets, files sorted by name, names must be unique, bad files are skipped and reported in the status bar). `CoreSelfTest` checks that every file loads and gives finite results. To produce a pose with hand targets use `tools/PoseGen.cs` (add a `Pose` factory + a `case` in `Make`), render the preview and copy JSON + PNG into `poses/`.
-- **Add a joint**: add it in the `Skeleton` static constructor (parent first), add its position / end / radius in `Skeleton.Build`, decide whether it has a palm frame, extend `GroupNames` handling if it needs a new UI group, and add tests. Old pose JSON files keep working because joints are saved by name.
-- **Add an expression / hand preset**: `Pose.Expressions` / `Pose.HandKinds` + the `switch` in `Expression()` / `Hand()`.
-- **Add a texture format**: `TextureLoader.Load` / `Extensions`.
-- **Add an export format**: new class in `Export.cs`, call it from `MainForm` (single export) and `OnBatch`.
-- **Release**: bump `AppInfo.Version` (Export.cs), update `CHANGELOG.md`, push a tag `vX.Y.Z` -> CI builds and publishes `ObjPoser-windows.zip`.
-
-## 7. Known limitations / ideas
-Heuristic rig (needs a standing humanoid, arms along X); LBS/DQS deformation limits at shoulders / hips; no mesh subdivision; DDS BC4/5/7 unsupported; GLB has no materials; face bones only move what the mesh contains; restore only for ObjPoser-posed files (or with a reference). Ideas: IK handles for hands / feet, per-joint rotation limits, pose retargeting, auto-subdivision near joints, material export in GLB, more poses (walk cycle, fighting stances), localisation of the UI.
+## ObjPoser is built in (merged project)
+`src/ObjPoser/*.cs` is the ObjPoser tool (namespace `ObjPoser`, see `ObjPoser/AGENTS.md` for its own conventions: working space, skeleton, pose format, skinning, C# 5 syntax). Both tools share ONE exe and ONE copy of `TGASharpLib` / `DDSReaderSharp` (in `src/Lib/`; the two copies were byte-identical).
+- `RE4BinMerge.MainForm` is the host: a `Tools` strip (`BuildToolSwitch`) on top, `binPanel` (BIN Merge UI) and `poserPanel` (hosts `ObjPoser.MainForm`) below, one visible at a time (`ShowTool(bool)`; Ctrl+1 / Ctrl+2 in `ProcessCmdKey`).
+- `ObjPoser.MainForm` is created lazily on the first switch and embedded with `EmbedInto(panel)` (`TopLevel=false`, borderless, `Dock=Fill`). While hidden it is `Enabled=false` so its Ctrl+ shortcuts do not fire. Its dialogs use `TopLevelControl` as owner and its File > Exit closes the top-level window.
+- ObjPoser's own `Program.Main` was removed; `src/Program.cs` is the only entry point (`--gui --poser [model.obj]` opens ObjPoser).
+- Compile Linux/CI exactly as above (`src/**/*.cs`). ObjPoser self-test: `cd ObjPoser && mcs -out:selftest.exe tests/CoreSelfTest.cs ../src/ObjPoser/{Core,Skeleton,Pose,Skinner,Export}.cs && mono selftest.exe samples/sample_tpose.obj`.
+- Do not use the ObjPoser classes from `BinMerger.cs` / `Preview*.cs` and vice versa: the two tools only share the window.

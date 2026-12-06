@@ -1,0 +1,2762 @@
+em2a | Traps
+00.bin - Metal Trap ]-> 01.tpl
+
+02.bin - Mine Trap ]-> 03.tpl
+
+04.bin - Mine Trap #2 ]-> 05.tpl
+
+
+
+em2b | Gigante
+001.bin - ( Normal Gigante ) Body
+
+002.bin - ( Normal Gigante ) Head
+
+Both Files Above Use -> 003.tpl
+
+
+
+004.bin - ( Gigante w/mask ) Body
+
+005.bin - ( Gigante w/mask ) Head
+
+Both Files Above Use -> 006.tpl
+
+
+
+007.bin - ( Normal Gigante ) Body #2
+
+008.bin - ( Normal Gigante ) Head #2
+
+Both Files Above Use -> 009.tpl
+
+
+
+010.bin - ( Gigante w/belts ) Body
+
+011.bin - ( Gigante w/belts ) head & belts
+
+Both Files Above Use -> 012.tpl
+
+
+
+013.bin - The piece of iron behind the ( Gigante w/belts ) ]-> 014.tpl
+
+015.bin - The iron chain behind the ( Gigante w/belts ) ]-> 016.tpl
+
+017.bin - The boulder that the gigante throws at leon ]-> 018.tpl
+
+020.bin - Leon's Knife when leon tries to stab the plaga ]-> 019.tpl
+
+210.bin - Gigante is plaga ]-> 211.tpl
+
+220.bin - The small streaks that appear when the plaga comes out ]-> 221.tpl
+
+
+
+
+
+em2c | Verdugo
+
+001.bin - Verdugo Body ]-> 002.tpl
+
+
+
+em2d | Novistador
+
+001.bin - Novistador Normal Type 1 ]-> 002.tpl
+
+003.bin - Novistador w/wings #1 ]-> 004.tpl
+
+005.bin - Novistador Normal Type 2 ]-> 006.tpl
+
+007.bin - Novistador Normal Type 3 ]-> 008.tpl
+
+009.bin - Novistador w/wings #2 ]-> 010.tpl
+
+105.bin - Leon's head when novistador's poison is poured on him ]-> 106.tpl
+
+
+
+
+
+em2e | Spider
+
+0.bin - Spider Body
+
+1.tpl - tpl for Spider Type 1
+
+2.tpl - tpl for Spider Type 2
+
+
+
+
+
+em2f | Del lago
+
+00.bin - Del lago Body ]-> 01.tpl
+
+02.bin - looks like baby del lago , idk why but it has no legs ]-> 03.tpl
+
+43.bin - The small streaks that appear when del lago opens his mouth ]-> 44.tpl
+
+there is 49.tpl but couldn't know what it is for
+
+
+
+
+
+em3a | Robots
+
+01.bin - Robot That Can Fly ]-> 02.tpl
+
+05.bin - A small Rocket ( don't know what is this ]-> 06.tpl
+
+07.bin - Robot The Cannot Fly ]-> 08.tpl
+
+
+
+
+
+em3b | Truck & Trolley w/barrels ( Castle Begin )
+
+00.bin - Truck ( Castle Begin ) ]-> 01.tpl
+
+07.bin - Trolley w/barrels ]-> 08.tpl
+
+
+
+
+
+em3c | Knights
+
+01.bin - Knight #1 Body ( Grey One ) ]-> 02.tpl
+
+03.bin - Knight #1 Inside Parts ]-> 04.tpl
+
+05.bin - Knight #2 Body ( w/long head ) ]-> 06.tpl
+
+07.bin - Knight #2 Inside Parts ]-> 09.tpl -same tpl
+
+08.bin - Axe ]-> 09.tpl -same tpl
+
+10.bin - Sword ]-> 11.tpl
+
+68.bin - The small streaks that appear when the plaga comes out ]-> 69.tpl
+
+71.bin - Village Plaga ]-> 72.tpl
+
+82.bin - Castle Plaga ]-> 83.tpl
+
+
+
+
+
+em3d | Helicopter
+
+01.bin - Helicopter Body ]-> 02.tpl
+
+03.bin - Rocket ]-> 04.tpl
+
+
+
+
+
+em3e | Shooting Rage | Wooden Characters
+
+01.bin - wooden character Body #1 ]-> 02.tpl
+
+03.bin - wooden character No Head #1 ]-> 04.tpl
+
+05.bin - wooden character Body #2 ]-> 06.tpl
+
+07.bin - wooden character No Head #2 ]-> 08.tpl
+
+09.bin - wooden character Body #3 ]-> 10.tpl
+
+11.bin - wooden character w/right hand ( when it holds a dynamite ) ]-> 12.tpl
+
+13.bin - wooden character w/right hand ( when it holds a dynamite ) No Head ]-> 14.tpl
+
+15.bin - wooden character w/right hand ( when it holds a dynamite ) No Head & Broken Hand ]-> 16.tpl
+
+17.bin - wooden character Salazar's Head ]-> 18.tpl
+
+
+
+
+
+em3f | Saddler ( Unmutaited ) In Separate Ways ( Contains ada's knife )
+
+004.bin - Saddler Body ]-> 001.tpl
+
+005.bin - Saddler Head & Cape ]-> 001.tpl
+
+006.bin - Saddler Left Hand ]-> 002.tpl
+
+007.bin - Saddler Right Hand ]-> 002.tpl
+
+008.bin - Saddler Mutaited Hand ]-> 003.tpl
+
+009.bin - Saddler Tail ]-> 003.tpl
+
+094.bin - Ada's Knife ]-> 093.tpl
+
+
+
+
+
+em4e | Cannon ( Shipyard Map in separate ways ) contains rpg
+
+00.bin - Machine Gun ]-> 01.tpl
+
+02.bin - Mine Gun ]-> 03.tpl
+
+04.bin - RPG ]-> 05.tpl
+
+
+
+
+
+em06 | Unused Monster
+
+00.bin - Whole Body ]-> 01.tpl
+
+
+
+
+
+em09 | COULDN'T EXTRACT
+
+00.bin - x ]-> 01.tpl
+
+
+
+
+
+em18 | Merchant ( Shooting Rage )
+
+01.bin Merchant : Mask,Bag,Boots
+
+03.bin Merchant : Head
+
+07.bin Merchant : Coat
+
+08.bin Merchant : Coat 2
+
+09.bin Merchant : Inside Body
+
+10.bin Merchant : Outsde Body
+
+14.bin Merchant's Left hand
+
+15.bin Merchant's Right hand
+
+
+
+
+
+em21 | Dog
+
+00.bin - Dog Body
+
+01.tpl - tpl for Dog Type 1 ( i think this is for that wounded dog )
+
+02.tpl - tpl for Dog Type 2 ( and this for farm dog )
+
+
+
+
+
+em22 | Wolf
+
+00.bin - Wolf Body ]-> 01.tpl
+
+53.bin - The small streaks that appear when the plaga comes out ]-> 54.tpl
+
+67.bin - Wolf's Plaga ]-> 68.tpl
+
+
+
+
+
+em23 | Crows
+
+01.bin - Crow Body
+
+02.bin - Crow Wings when he flies
+
+03.bin - Crow Wings when is not flying
+
+04.tpl for all 3 models above
+
+
+
+
+
+em24 | Snake with egg
+
+01.bin - Snake Body ]-> 02.tpl
+
+21.bin - Snake Egg ]-> 22.tpl 23.tpl 24.tpl ( brown egg, white egg and golden egg )
+
+
+
+
+
+em25 | Parasite ( that plaga which still alive after you kill the zealot )
+
+00.bin - Parasite Body
+
+45.bin - Parasite's Small Streak
+
+
+
+
+
+em26 | Cow
+
+00.bin - Cow Body
+
+01.tpl - tpl for Cow Type 1 ( Black )
+
+02.tpl - tpl for Cow Type 2 ( Brown )
+
+
+
+
+
+em27 | Fish
+
+00.bin - Fish Body ]-> 01.tpl
+
+
+
+
+
+em28 | Chicken with egg
+
+00.bin - Chicken Body ]-> 01.tpl Type 1 , 02.tpl Type 2
+
+03.bin - Chicken Egg ]-> 04.tpl 05.tpl 06.tpl ( brown egg, white egg and golden egg )
+
+
+
+em29 | Bat
+
+00.bin - Bat Body ]-> 01.tpl
+
+
+
+
+
+em30 | Saddler
+
+00.bin - Saddler Body ]-> 01.tpl
+
+02.bin - Saddler Head
+
+04.bin - Saddler Hair
+
+05.bin - Saddler Coat
+
+06.bin - Saddler Hat ( when he is using it )
+
+07.bin - Saddler Hat ( when he is not using it )
+
+08.bin - Saddler Right Hand
+
+09.bin - Saddler Left Hand
+
+14.bin - Saddler small streaks ]-> 15.tpl
+
+17.bin - Village Plaga, idk why it is in saddler's file ]-> 18.tpl
+
+
+
+
+
+em31 | Saddler Mutaited ( Contains leon's knife )
+
+000.bin - Saddler Mutaited 4 Legs ]-> 003.tpl
+
+001.bin - Saddler Mutaited ( Saddler Body ]-> 003.tpl
+
+002.bin - idk what is this ( a ball ]-> 003.tpl
+
+004.bin - Saddler Mutaited ( something looks like 014.bin ]-> 003.tpl
+
+014.bin - Saddler Mutaited ( something attacks leon when he is getting closer to saddler ]-> 015.tpl
+
+018.bin - The piece of iron that saddler throws at Leon ]-> 019.tpl
+
+130.bin - Leon's Knife when leon tries to stab saddler's eye ]-> 129.tpl
+
+
+
+
+
+em32 | U3 ( Contains leon costumes when he dies )
+
+000.bin - U3 Upper Body ]-> 001.tpl
+
+002.bin - U3 Lower Body ]-> 001.tpl
+
+003.bin - U3 Plaga ( that comes out of his back ]-> 001.tpl
+
+145.bin - Leon Normal Costume Body
+
+146.bin - Leon Normal,RPD,Vest Costume Head
+
+147.bin - Leon Normal,RPD,Vest Costume Eyes
+
+148.bin - Leon Normal,RPD,Vest Costume Hair
+
+149.bin - Leon Normal,RPD,Vest,Mafia Costume Right Hand
+
+150.bin - Leon Normal,RPD,Vest,Mafia Costume Left Hand
+
+151.bin - Leon Normal Costume Lower Boddy
+
+168.bin - Leon's Knife ]-> 167.tpl
+
+170.bin - Leon Vest Costume Body
+
+171.bin - Leon Vest Costume Lower Body
+
+172.bin - Leon RPD Costume Body
+
+173.bin - Leon RPD Costume Lower Body
+
+174.bin - Leon Mafia Costume Body w/hat
+
+175.bin - Leon Mafia Costume Head
+
+176.bin - Leon Mafia Costume Eyes
+
+177.bin - Leon Mafia Costume Hair
+
+178.bin - Leon Mafia Costume Lower Body
+
+
+
+
+
+em34 | Mendez & Salazar & Verdugo ( Not Mutaited )
+
+00.bin - Mendez Coat ]-> 04.tpl
+
+01.bin - Mendez Legs & Upper Coat ]-> 04.tpl
+
+02.bin - Mendez Head ]-> 04.tpl
+
+03.bin - Mendez Legs & Upper Coat 2 ]-> 04.tpl
+
+05.bin - Salazar Body ]-> 07.tpl
+
+06.bin - Salazar Head & Legs ]-> 07.tpl
+
+08.bin - Verdugo Body w/clothes ]-> 10.tpl for black coat , 11.tpl for red coat
+
+09.bin - Verdugo Upper Coat ]-> 10.tpl for black coat , 11.tpl for red coat
+
+
+
+
+
+em35 | Mendez Mutaited
+
+000.bin - Mendez Mutaited Upper Body ]-> 001.tpl
+
+002.bin - Mendez Mutaited Lower Body ]-> 001.tpl
+
+003.bin - Mendez Mutaited Upper Body ( When he is cut in half ]-> 001.tpl
+
+004.bin - Mendez Mutaited Lower Body ( When he is cut in half ]-> 001.tpl
+
+151.bin - idk what is this ( a ball ]-> 152.tpl
+
+
+
+
+
+em36 | All Types Of Regenerator (this regenerator list is by Mr.Curious tysm!)
+
+Regenerator
+
+
+000 - groin and thighs
+
+001 - abdomen front and back
+
+002 - hole in abdomen
+
+003 - top of head
+
+004 - slice of head
+
+005 - Right Arm & Hand
+
+006 - Right Arm stump
+
+007 - Left Arm & Hand
+
+008 - Left Arm stump
+
+009 - Right leg and foot
+
+010 - Right leg stump
+
+011 - Lower Left leg and foot
+
+012 - Left leg stump
+
+013 - Torso, coat, no arms, no guts half-head
+
+014 - Half torso cover
+
+
+Iron Maiden
+
+017 - groin and thighs
+
+018 - abdomen front and back
+
+019 - hole in abdomen
+
+020 - top of head
+
+021 - slice of head
+
+022 - Right Arm & Hand
+
+023 - Right Arm stump
+
+024 - Left Arm & Hand
+
+025 - Left Arm stump
+
+026 - Right leg and foot
+
+027 - RIght leg stump
+
+028 - Left leg and foot
+
+029 - Left leg stump
+
+030 - Torso, coat, no arms, no guts half-head
+
+031 - Half torso cover
+
+
+
+
+
+em38 | Salazar Mutaited
+
+00.bin - Salazar Mutaited Body ]-> 04.tpl
+
+01.bin - Salazar Mutaited Tentacle ]-> 04.tpl
+
+02.bin - Salazar Mutaited ( Salazar Body that appears when leon shoots salazar in his eye ]-> 04.tpl
+
+03.bin - Salazar Mutaited Cover ]-> 04.tpl
+
+05.bin - idk what is this : something so small ]-> 06.tpl
+
+77.bin - idk what is this ( a ball ]-> 78.tpl
+
+
+
+
+
+em39 | Krauser Normal & Mutaited
+
+001.bin - Krauser Lower Body
+
+002.bin - Krauser Head
+
+003.bin - Krauser Belt
+
+004.bin - Krauser Hat
+
+005.bin - Krauser's Knife ( unused, only half of it appears, and the another half is in the knife case )
+
+006.bin - Krauser Right Hand
+
+007.bin - Krauser Right Hand
+
+008.bin - Krauser Right Hand
+
+009.bin - Krauser Right Hand
+
+010.bin - Krauser Left Hand
+
+011.bin - Krauser Left Hand
+
+017.bin - Krauser Upper Body
+
+017.bin - Krauser Upper Body
+
+018.bin - Krauser Hat
+
+022.bin - Krauser Mutaited Upper Body
+
+023.bin - Krauser Mutaited ( Mutaited Left Arm )
+
+024.bin - Krauser Mutaited ( Mutaited Left Arm ) 2
+
+029.bin - Krauser Mutaited Upper Body 2
+
+031.bin - Krauser's Grenade
+
+034.bin - Krauser's Knife
+
+040.bin - Krauser's Custom TMP
+
+041.bin - idk what is this
+
+051.bin - Arrow
+
+294.bin - Krauser's Knife 2
+
+302.bin - Krauser Mutaited Lower & Upper Body
+
+303.bin - Krauser Head
+
+304.bin - Krauser Mutaited ( Mutaited Left Arm ) 3
+
+
+
+
+
+em71 | Gigante 2
+
+001.bin - ( Normal Gigante ) Body
+
+002.bin - ( Normal Gigante ) Head
+
+Both Files Above Use -> 003.tpl
+
+
+
+004.bin - ( Gigante w/mask ) Body
+
+005.bin - ( Gigante w/mask ) Head
+
+Both Files Above Use -> 006.tpl
+
+
+
+007.bin - ( Normal Gigante ) Body #2
+
+008.bin - ( Normal Gigante ) Head #2
+
+Both Files Above Use -> 009.tpl
+
+
+
+010.bin - ( Gigante w/belts ) Body
+
+011.bin - ( Gigante w/belts ) head & belts
+
+Both Files Above Use -> 012.tpl
+
+
+
+013.bin - The piece of iron behind the ( Gigante w/belts ) ]-> 014.tpl
+
+015.bin - The iron chain behind the ( Gigante w/belts ) ]-> 016.tpl
+
+017.bin - The boulder that the gigante throws at leon ]-> 018.tpl
+
+020.bin - Leon's Knife when leon tries to stab the plaga ]-> 019.tpl
+
+210.bin - Gigante is plaga ]-> 211.tpl
+
+220.bin - The small streaks that appear when the plaga comes out ]-> 221.tpl
+
+
+
+
+
+
+
+Ganados : Village - Castle - Island
+SPOILER: Click to hide
+
+
+
+
+
+Village
+
+em12 | ema2
+
+======
+
+158.bin Dynamite
+
+440.bin Villager FIRST Body
+
+442.bin Villager FIRST Head
+
+443.bin Villager FIRST Neck
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+468.bin Villager SLIM Body
+
+470.bin Villager SLIM Head
+
+471.bin Villager SLIM Neck
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+476.bin Villager FAT Body
+
+478.bin Villager FAT Head
+
+479.bin Villager FAT Neck
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+592.bin Pitchfork
+
+594.bin Bucket
+
+599.bin Trolley
+
+603.bin Cap
+
+606.bin Winter Hat
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+
+
+em13 | ema3
+
+======
+
+158.bin Dynamite
+
+440.bin Villager FIRST Body
+
+442.bin Villager FIRST Head
+
+443.bin Villager FIRST Neck
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+468.bin Villager SLIM Body
+
+470.bin Villager SLIM Head
+
+471.bin Villager SLIM Neck
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+476.bin Villager FAT Body
+
+478.bin Villager FAT Head
+
+479.bin Villager FAT Neck
+
+483.bin Merchant : Mask,Bag,Boots
+
+485.bin Merchant : Head
+
+489.bin Merchant : Coat
+
+490.bin Merchant : Coat 2
+
+491.bin Merchant : Inside Body
+
+492.bin Merchant : Outsde Body
+
+496.bin Merchant's Right hand
+
+497.bin Merchant's Right hand
+
+498.bin Merchant's Right hand
+
+499.bin Merchant's Right hand
+
+500.bin Merchant's Left hand
+
+501.bin Merchant's Left hand
+
+502.bin Merchant's Left hand
+
+503.bin Merchant's Left hand
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+592.bin Pitchfork
+
+594.bin Bucket
+
+599.bin Trolley
+
+603.bin Cap
+
+606.bin Winter Hat
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+em15 | ema5
+
+======
+
+158.bin Dynamite
+
+440.bin Villager FIRST Body
+
+442.bin Villager FIRST Head
+
+443.bin Villager FIRST Neck
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+453.bin Female Body
+
+455.bin Female Head
+
+456.bin Female Neck
+
+463.bin Female Head Cover
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+476.bin Villager FAT Body
+
+478.bin Villager FAT Head
+
+479.bin Villager FAT Neck
+
+480.bin Salvador Head
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+256.bin Chainsaw
+
+258.bin Chainsaw 2
+
+466.bin Knife
+
+592.bin Pitchfork
+
+594.bin Bucket
+
+599.bin Trolley
+
+603.bin Cap
+
+606.bin Winter Hat
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+em16
+
+======
+
+158.bin Dynamite
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+453.bin Female Body
+
+455.bin Female Head
+
+456.bin Female Neck
+
+457.bin Female Body
+
+459.bin Female Head
+
+460.bin Female Neck
+
+461.bin Female Salvador Head
+
+463.bin Female Head Cover
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+476.bin Villager FAT Body
+
+478.bin Villager FAT Head
+
+479.bin Villager FAT Neck
+
+480.bin Salvador Head
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+256.bin Chainsaw
+
+258.bin Chainsaw 2
+
+466.bin Knife
+
+592.bin Pitchfork
+
+603.bin Cap
+
+606.bin Winter Hat
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+em42
+
+======
+
+158.bin Dynamite
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+453.bin Female Body
+
+455.bin Female Head
+
+456.bin Female Neck
+
+457.bin Female Body
+
+459.bin Female Head
+
+460.bin Female Neck
+
+461.bin Female Salvador Head
+
+463.bin Female Head Cover
+
+468.bin Villager SLIM Body
+
+470.bin Villager SLIM Head
+
+471.bin Villager SLIM Neck
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+256.bin Chainsaw
+
+258.bin Chainsaw 2
+
+466.bin Knife
+
+592.bin Pitchfork
+
+603.bin Cap
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+em44
+
+======
+
+158.bin Dynamite
+
+440.bin Villager FIRST Body
+
+442.bin Villager FIRST Head
+
+443.bin Villager FIRST Neck
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+453.bin Female Body
+
+455.bin Female Head
+
+456.bin Female Neck
+
+463.bin Female Head Cover
+
+468.bin Villager SLIM Body
+
+470.bin Villager SLIM Head
+
+471.bin Villager SLIM Neck
+
+476.bin Villager FAT Body
+
+478.bin Villager FAT Head
+
+479.bin Villager FAT Neck
+
+480.bin Salvador Head
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+256.bin Chainsaw
+
+258.bin Chainsaw 2
+
+466.bin Knife
+
+592.bin Pitchfork
+
+594.bin Bucket
+
+599.bin Trolley
+
+603.bin Cap
+
+606.bin Winter Hat
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+em45
+
+======
+
+158.bin Dynamite
+
+440.bin Villager FIRST Body
+
+442.bin Villager FIRST Head
+
+443.bin Villager FIRST Neck
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+453.bin Female Body
+
+455.bin Female Head
+
+456.bin Female Neck
+
+457.bin Female Body
+
+459.bin Female Head
+
+460.bin Female Neck
+
+461.bin Female Salvador Head
+
+463.bin Female Head Cover
+
+468.bin Villager SLIM Body
+
+470.bin Villager SLIM Head
+
+471.bin Villager SLIM Neck
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+256.bin Chainsaw
+
+258.bin Chainsaw 2
+
+466.bin Knife
+
+592.bin Pitchfork
+
+603.bin Cap
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+em46 | em56 | em66
+
+======
+
+158.bin Dynamite
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+453.bin Female Body
+
+455.bin Female Head
+
+456.bin Female Neck
+
+457.bin Female Body
+
+459.bin Female Head
+
+460.bin Female Neck
+
+461.bin Female Salvador Head
+
+463.bin Female Head Cover
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+476.bin Villager FAT Body
+
+478.bin Villager FAT Head
+
+479.bin Villager FAT Neck
+
+480.bin Salvador Head
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+256.bin Chainsaw
+
+258.bin Chainsaw 2
+
+466.bin Knife
+
+592.bin Pitchfork
+
+603.bin Cap
+
+606.bin Winter Hat
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+em17 | ema7
+
+======
+
+158.bin Dynamite
+
+440.bin Villager FIRST Body
+
+442.bin Villager FIRST Head
+
+443.bin Villager FIRST Neck
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+457.bin Female Body
+
+459.bin Female Head
+
+460.bin Female Neck
+
+463.bin Female Head Cover
+
+468.bin Villager SLIM Body
+
+470.bin Villager SLIM Head
+
+471.bin Villager SLIM Neck
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+466.bin Knife
+
+592.bin Pitchfork
+
+603.bin Cap
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+620.bin Tortch
+
+629.bin Plaga
+
+
+
+
+
+em10 | ema0
+
+======
+
+158.bin Dynamite
+
+440.bin Villager FIRST Body
+
+442.bin Villager FIRST Head
+
+443.bin Villager FIRST Neck
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+453.bin Female Body
+
+455.bin Female Head
+
+456.bin Female Neck
+
+457.bin Female Body
+
+459.bin Female Head
+
+460.bin Female Neck
+
+461.bin Female Salvador Head
+
+463.bin Female Head Cover
+
+468.bin Villager SLIM Body
+
+470.bin Villager SLIM Head
+
+471.bin Villager SLIM Neck
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+476.bin Villager FAT Body
+
+478.bin Villager FAT Head
+
+479.bin Villager FAT Neck
+
+480.bin Salvador Head
+
+483.bin Merchant : Mask,Bag,Boots
+
+485.bin Merchant : Head
+
+489.bin Merchant : Coat
+
+490.bin Merchant : Coat 2
+
+491.bin Merchant : Inside Body
+
+492.bin Merchant : Outsde Body
+
+496.bin Merchant's Right hand
+
+497.bin Merchant's Right hand
+
+498.bin Merchant's Right hand
+
+499.bin Merchant's Right hand
+
+500.bin Merchant's Left hand
+
+501.bin Merchant's Left hand
+
+502.bin Merchant's Left hand
+
+503.bin Merchant's Left hand
+
+504.bin Red Zealot Body
+
+506.bin Red Zealot head ( no hat )
+
+507.bin Red Zealot Neck
+
+508.bin Red Zealot half head ( no hat )
+
+510.bin Red Zealot head ( hat )
+
+511.bin Red Zealot head ( full hat )
+
+512.bin Red Zealot Right Hand
+
+513.bin Red Zealot Right Hand
+
+514.bin Red Zealot Right Hand
+
+515.bin Red Zealot Right Hand
+
+516.bin Red Zealot Right Hand
+
+517.bin Red Zealot Left Hand
+
+518.bin Red Zealot Left Hand
+
+519.bin Red Zealot Left Hand
+
+520.bin Red Zealot Left Hand
+
+521.bin Red Zealot Neck Jewelery
+
+523.bin Red Zealot Neck Jewelery
+
+525.bin Red Zealot Front & Back Cape
+
+527.bin Red Zealot head ( iron )
+
+529.bin Red Zealot head ( Bull Head )
+
+531.bin Red Zealot head ( no hat WEIRD! )
+
+535.bin Red Zealot head ( no hat )
+
+537.bin Red Zealot Body Blue ( Vest )
+
+539.bin Red Zealot head ( no hat )
+
+541.bin Garrador
+
+543.bin Iron Garrador
+
+545.bin Chain
+
+547.bin Garrador's Plaga
+
+551.bin J.J.
+
+553.bin J.J.'s Weapon's Ammo
+
+555.bin Island Ganado Body
+
+557.bin Island Ganado Head
+
+559.bin Island Ganado Neck
+
+560.bin Island Ganado Right hand
+
+561.bin Island Ganado Right hand
+
+562.bin Island Ganado Right hand
+
+563.bin Island Ganado Right hand
+
+564.bin Island Ganado Right hand
+
+565.bin Island Ganado Left hand
+
+566.bin Island Ganado Left hand
+
+567.bin Island Ganado Left hand
+
+568.bin Island Ganado Left hand
+
+569.bin Island Ganado Head Iron
+
+571.bin Island Ganado Headband
+
+573.bin Island Ganado Neck Weird
+
+575.bin Island Ganado Body Cover
+
+577.bin Island Ganado Body Cover 2
+
+579.bin Island Ganado Body
+
+581.bin Island Ganado Head
+
+583.bin Island Ganado Head
+
+585.bin Island Ganado Head
+
+587.bin Island Ganado Head full
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+256.bin Chainsaw
+
+258.bin Chainsaw 2
+
+351.bin Castle Shield
+
+392.bin RPG
+
+394.bin Right Hand
+
+466.bin Knife
+
+592.bin Pitchfork
+
+594.bin Bucket
+
+599.bin Trolley
+
+603.bin Cap
+
+606.bin Winter Hat
+
+609.bin Hat
+
+612.bin Sunglasses
+
+614.bin Sickle
+
+616.bin Axe
+
+618.bin Scythe
+
+620.bin Tortch
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+629.bin Plaga Village
+
+640.bin Plaga Castle
+
+
+
+
+
+
+
+CASTLE
+
+em1a | em4c | em5c | em6c | em11
+
+======
+
+158.bin Dynamite
+
+504.bin Red Zealot Body
+
+506.bin Red Zealot head ( no hat )
+
+507.bin Red Zealot Neck
+
+508.bin Red Zealot half head ( no hat )
+
+510.bin Red Zealot head ( hat )
+
+511.bin Red Zealot head ( full hat )
+
+512.bin Red Zealot Right Hand
+
+513.bin Red Zealot Right Hand
+
+514.bin Red Zealot Right Hand
+
+515.bin Red Zealot Right Hand
+
+516.bin Red Zealot Right Hand
+
+517.bin Red Zealot Left Hand
+
+518.bin Red Zealot Left Hand
+
+519.bin Red Zealot Left Hand
+
+520.bin Red Zealot Left Hand
+
+521.bin Red Zealot Neck Jewelery
+
+523.bin Red Zealot Neck Jewelery
+
+525.bin Red Zealot Front & Back Cape
+
+527.bin Red Zealot head ( iron )
+
+529.bin Red Zealot head ( Bull Head )
+
+531.bin Red Zealot head ( no hat WEIRD! )
+
+535.bin Red Zealot head ( no hat )
+
+537.bin Red Zealot Body Blue ( Vest )
+
+539.bin Red Zealot head ( no hat )
+
+541.bin Garrador
+
+543.bin Iron Garrador
+
+545.bin Chain
+
+547.bin Garrador's Plaga
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Castle Shield
+
+392.bin RPG
+
+394.bin Right Hand
+
+618.bin Scythe
+
+620.bin Tortch
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+640.bin Plaga Castle
+
+
+
+
+
+emaa
+
+======
+
+158.bin Dynamite
+
+504.bin Red Zealot Body
+
+506.bin Red Zealot head ( no hat )
+
+507.bin Red Zealot Neck
+
+508.bin Red Zealot half head ( no hat )
+
+510.bin Red Zealot head ( hat )
+
+511.bin Red Zealot head ( full hat )
+
+512.bin Red Zealot Right Hand
+
+513.bin Red Zealot Right Hand
+
+514.bin Red Zealot Right Hand
+
+515.bin Red Zealot Right Hand
+
+516.bin Red Zealot Right Hand
+
+517.bin Red Zealot Left Hand
+
+518.bin Red Zealot Left Hand
+
+519.bin Red Zealot Left Hand
+
+520.bin Red Zealot Left Hand
+
+521.bin Red Zealot Neck Jewelery
+
+523.bin Red Zealot Neck Jewelery
+
+525.bin Red Zealot Front & Back Cape
+
+527.bin Red Zealot head ( iron )
+
+529.bin Red Zealot head ( Bull Head )
+
+531.bin Red Zealot head ( no hat WEIRD! )
+
+535.bin Red Zealot head ( no hat )
+
+537.bin Red Zealot Body Blue ( Vest )
+
+539.bin Red Zealot head ( no hat )
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Castle Shield
+
+392.bin RPG
+
+394.bin Right Hand
+
+618.bin Scythe
+
+620.bin Tortch
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+640.bin Plaga Castle
+
+
+
+
+
+em19 | ema1 | ema9
+
+======
+
+158.bin Dynamite
+
+504.bin Red Zealot Body
+
+506.bin Red Zealot head ( no hat )
+
+507.bin Red Zealot Neck
+
+508.bin Red Zealot half head ( no hat )
+
+510.bin Red Zealot head ( hat )
+
+511.bin Red Zealot head ( full hat )
+
+512.bin Red Zealot Right Hand
+
+513.bin Red Zealot Right Hand
+
+514.bin Red Zealot Right Hand
+
+515.bin Red Zealot Right Hand
+
+516.bin Red Zealot Right Hand
+
+517.bin Red Zealot Left Hand
+
+518.bin Red Zealot Left Hand
+
+519.bin Red Zealot Left Hand
+
+520.bin Red Zealot Left Hand
+
+521.bin Red Zealot Neck Jewelery
+
+523.bin Red Zealot Neck Jewelery
+
+525.bin Red Zealot Front & Back Cape
+
+527.bin Red Zealot head ( iron )
+
+529.bin Red Zealot head ( Bull Head )
+
+531.bin Red Zealot head ( no hat WEIRD! )
+
+535.bin Red Zealot head ( no hat )
+
+537.bin Red Zealot Body Blue ( Vest )
+
+539.bin Red Zealot head ( no hat )
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Castle Shield
+
+618.bin Scythe
+
+620.bin Tortch
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+640.bin Plaga Castle
+
+
+
+
+
+emab
+
+======
+
+158.bin Dynamite
+
+504.bin Red Zealot Body
+
+506.bin Red Zealot head ( no hat )
+
+507.bin Red Zealot Neck
+
+508.bin Red Zealot half head ( no hat )
+
+510.bin Red Zealot head ( hat )
+
+511.bin Red Zealot head ( full hat )
+
+512.bin Red Zealot Right Hand
+
+513.bin Red Zealot Right Hand
+
+514.bin Red Zealot Right Hand
+
+515.bin Red Zealot Right Hand
+
+516.bin Red Zealot Right Hand
+
+517.bin Red Zealot Left Hand
+
+518.bin Red Zealot Left Hand
+
+519.bin Red Zealot Left Hand
+
+520.bin Red Zealot Left Hand
+
+521.bin Red Zealot Neck Jewelery
+
+523.bin Red Zealot Neck Jewelery
+
+525.bin Red Zealot Front & Back Cape
+
+527.bin Red Zealot head ( iron )
+
+529.bin Red Zealot head ( Bull Head )
+
+531.bin Red Zealot head ( no hat WEIRD! )
+
+535.bin Red Zealot head ( no hat )
+
+541.bin Garrador
+
+545.bin Chain
+
+547.bin Garrador's Plaga
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Castle Shield
+
+618.bin Scythe
+
+620.bin Tortch
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+640.bin Plaga Castle
+
+
+
+
+
+em14 | ema4
+
+======
+
+158.bin Dynamite
+
+483.bin Merchant : Mask,Bag,Boots
+
+485.bin Merchant : Head
+
+489.bin Merchant : Coat
+
+490.bin Merchant : Coat 2
+
+491.bin Merchant : Inside Body
+
+492.bin Merchant : Outsde Body
+
+496.bin Merchant's Right hand
+
+497.bin Merchant's Right hand
+
+498.bin Merchant's Right hand
+
+499.bin Merchant's Right hand
+
+500.bin Merchant's Left hand
+
+501.bin Merchant's Left hand
+
+502.bin Merchant's Left hand
+
+503.bin Merchant's Left hand
+
+504.bin Red Zealot Body
+
+506.bin Red Zealot head ( no hat )
+
+507.bin Red Zealot Neck
+
+508.bin Red Zealot half head ( no hat )
+
+510.bin Red Zealot head ( hat )
+
+511.bin Red Zealot head ( full hat )
+
+512.bin Red Zealot Right Hand
+
+513.bin Red Zealot Right Hand
+
+514.bin Red Zealot Right Hand
+
+515.bin Red Zealot Right Hand
+
+516.bin Red Zealot Right Hand
+
+517.bin Red Zealot Left Hand
+
+518.bin Red Zealot Left Hand
+
+519.bin Red Zealot Left Hand
+
+520.bin Red Zealot Left Hand
+
+521.bin Red Zealot Neck Jewelery
+
+523.bin Red Zealot Neck Jewelery
+
+525.bin Red Zealot Front & Back Cape
+
+527.bin Red Zealot head ( iron )
+
+529.bin Red Zealot head ( Bull Head )
+
+531.bin Red Zealot head ( no hat WEIRD! )
+
+535.bin Red Zealot head ( no hat )
+
+537.bin Red Zealot Body Blue ( Vest )
+
+539.bin Red Zealot head ( no hat )
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Castle Shield
+
+618.bin Scythe
+
+620.bin Tortch
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+640.bin Plaga Castle
+
+
+
+
+
+em40 | em41
+
+======
+
+158.bin Dynamite
+
+440.bin Villager FIRST Body
+
+442.bin Villager FIRST Head
+
+443.bin Villager FIRST Neck
+
+444.bin Villager Right Hand
+
+445.bin Villager Right Hand
+
+446.bin Villager Right Hand
+
+447.bin Villager Right Hand
+
+448.bin Villager Right Hand
+
+449.bin Villager Left Hand
+
+450.bin Villager Left Hand
+
+451.bin Villager Left Hand
+
+452.bin Villager Left Hand
+
+468.bin Villager SLIM Body
+
+470.bin Villager SLIM Head
+
+471.bin Villager SLIM Neck
+
+472.bin Villager OLD Body
+
+474.bin Villager OLD Head
+
+475.bin Villager OLD Neck
+
+476.bin Villager FAT Body
+
+478.bin Villager FAT Head
+
+479.bin Villager FAT Neck
+
+504.bin Red Zealot Body
+
+506.bin Red Zealot head ( no hat )
+
+507.bin Red Zealot Neck
+
+508.bin Red Zealot half head ( no hat )
+
+510.bin Red Zealot head ( hat )
+
+511.bin Red Zealot head ( full hat )
+
+512.bin Red Zealot Right Hand
+
+513.bin Red Zealot Right Hand
+
+514.bin Red Zealot Right Hand
+
+515.bin Red Zealot Right Hand
+
+516.bin Red Zealot Right Hand
+
+517.bin Red Zealot Left Hand
+
+518.bin Red Zealot Left Hand
+
+519.bin Red Zealot Left Hand
+
+520.bin Red Zealot Left Hand
+
+521.bin Red Zealot Neck Jewelery
+
+523.bin Red Zealot Neck Jewelery
+
+525.bin Red Zealot Front & Back Cape
+
+527.bin Red Zealot head ( iron )
+
+529.bin Red Zealot head ( Bull Head )
+
+531.bin Red Zealot head ( no hat WEIRD! )
+
+535.bin Red Zealot head ( no hat )
+
+537.bin Red Zealot Body Blue ( Vest )
+
+539.bin Red Zealot head ( no hat )
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Castle Shield
+
+618.bin Scythe
+
+620.bin Tortch
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+640.bin Plaga Castle
+
+
+
+
+
+
+
+
+ISLAND
+
+
+
+em1d | em1e
+
+======
+
+158.bin Dynamite
+
+496.bin Island Ganado Right hand
+
+497.bin Island Ganado Right hand
+
+498.bin Island Ganado Right hand
+
+499.bin Island Ganado Right hand
+
+500.bin Island Ganado Left hand
+
+501.bin Island Ganado Left hand
+
+502.bin Island Ganado Left hand
+
+503.bin Island Ganado Left hand
+
+555.bin Island Ganado Body
+
+557.bin Island Ganado Head
+
+559.bin Island Ganado Neck
+
+560.bin Island Ganado Right hand
+
+561.bin Island Ganado Right hand
+
+562.bin Island Ganado Right hand
+
+563.bin Island Ganado Right hand
+
+564.bin Island Ganado Right hand
+
+565.bin Island Ganado Left hand
+
+566.bin Island Ganado Left hand
+
+567.bin Island Ganado Left hand
+
+568.bin Island Ganado Left hand
+
+569.bin Island Ganado Mask
+
+571.bin Island Ganado Headband
+
+573.bin Island Ganado Neck Weird
+
+575.bin Island Ganado Body Cover
+
+577.bin Island Ganado Body Cover 2
+
+579.bin Island Ganado Body 579.bin Island Ganado w/hammer
+
+581.bin Island Ganado Head
+
+583.bin Island Ganado Head w/mask
+
+585.bin Island Ganado Head w/mask 2 579.bin Island Ganado w/hammer's head
+
+587.bin Island Ganado Head full
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+em1d | em1f | em4d | em5d | em5f | em6d | em6f
+
+======
+
+158.bin Dynamite
+
+551.bin J.J.
+
+553.bin J.J.'s Weapon's Ammo
+
+555.bin Island Ganado Body
+
+557.bin Island Ganado Head
+
+559.bin Island Ganado Neck
+
+560.bin Island Ganado Right hand
+
+561.bin Island Ganado Right hand
+
+562.bin Island Ganado Right hand
+
+563.bin Island Ganado Right hand
+
+564.bin Island Ganado Right hand
+
+565.bin Island Ganado Left hand
+
+566.bin Island Ganado Left hand
+
+567.bin Island Ganado Left hand
+
+568.bin Island Ganado Left hand
+
+569.bin Island Ganado Head Iron
+
+571.bin Island Ganado Headband
+
+573.bin Island Ganado Neck Weird
+
+575.bin Island Ganado Body Cover
+
+577.bin Island Ganado Body Cover 2
+
+579.bin Island Ganado Body 579.bin Island Ganado w/hammer
+
+581.bin Island Ganado Head
+
+583.bin Island Ganado Head
+
+585.bin Island Ganado Head 579.bin Island Ganado w/hammer's head
+
+587.bin Island Ganado Head full
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Island Shield
+
+392.bin RPG
+
+394.bin Right Hand
+
+483.bin Merchant : Mask,Bag,Boots
+
+485.bin Merchant : Head
+
+489.bin Merchant : Coat
+
+490.bin Merchant : Coat 2
+
+491.bin Merchant : Inside Body
+
+492.bin Merchant : Outsde Body
+
+603.bin Krauser's hat
+
+606.bin Head Cover
+
+609.bin Cap
+
+614.bin Electronic Stick
+
+616.bin Axe
+
+620.bin Big Hammer
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+629.bin Plaga
+
+
+
+
+
+emae
+
+======
+
+158.bin Dynamite
+
+483.bin Merchant : Mask,Bag,Boots
+
+485.bin Merchant : Head
+
+489.bin Merchant : Coat
+
+490.bin Merchant : Coat 2
+
+491.bin Merchant : Inside Body
+
+492.bin Merchant : Outsde Body
+
+496.bin Merchant's Right hand
+
+497.bin Merchant's Right hand
+
+498.bin Merchant's Right hand
+
+499.bin Merchant's Right hand
+
+500.bin Merchant's Left hand
+
+501.bin Merchant's Left hand
+
+502.bin Merchant's Left hand
+
+503.bin Merchant's Left hand
+
+555.bin Island Ganado Body
+
+557.bin Island Ganado Head
+
+559.bin Island Ganado Neck
+
+560.bin Island Ganado Right hand
+
+561.bin Island Ganado Right hand
+
+562.bin Island Ganado Right hand
+
+563.bin Island Ganado Right hand
+
+564.bin Island Ganado Right hand
+
+565.bin Island Ganado Left hand
+
+566.bin Island Ganado Left hand
+
+567.bin Island Ganado Left hand
+
+568.bin Island Ganado Left hand
+
+569.bin Island Ganado Head Iron
+
+571.bin Island Ganado Headband
+
+573.bin Island Ganado Neck Weird
+
+575.bin Island Ganado Body Cover
+
+577.bin Island Ganado Body Cover 2
+
+579.bin Island Ganado Body
+
+581.bin Island Ganado Head
+
+583.bin Island Ganado Head w/mask
+
+585.bin Island Ganado Head w/mask 2
+
+587.bin Island Ganado Head full
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Island Shield
+
+392.bin RPG
+
+394.bin Right Hand
+
+606.bin Head Cover
+
+609.bin Cap
+
+614.bin Electronic Stick
+
+616.bin Axe
+
+620.bin Big Hammer
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+629.bin Plaga
+
+
+
+
+
+em4f
+
+=====
+
+158.bin Dynamite
+
+555.bin Island Ganado Body
+
+557.bin Island Ganado Head
+
+559.bin Island Ganado Neck
+
+560.bin Island Ganado Right hand
+
+561.bin Island Ganado Right hand
+
+562.bin Island Ganado Right hand
+
+563.bin Island Ganado Right hand
+
+564.bin Island Ganado Right hand
+
+565.bin Island Ganado Left hand
+
+566.bin Island Ganado Left hand
+
+567.bin Island Ganado Left hand
+
+568.bin Island Ganado Left hand
+
+569.bin Island Ganado Head Iron
+
+571.bin Island Ganado Headband
+
+573.bin Island Ganado Neck Weird
+
+575.bin Island Ganado Body Cover
+
+577.bin Island Ganado Body Cover 2
+
+579.bin Island Ganado Body
+
+581.bin Island Ganado Head
+
+583.bin Island Ganado Head
+
+585.bin Island Ganado Head
+
+587.bin Island Ganado Head full
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+351.bin Island Shield
+
+392.bin RPG
+
+394.bin Right Hand
+
+603.bin Krauser's hat
+
+606.bin Head Cover
+
+609.bin Cap
+
+614.bin Electronic Stick
+
+616.bin Axe
+
+620.bin Big Hammer
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+629.bin Plaga
+
+
+
+
+
+em20 | em50 | em60 | em70
+
+======
+
+158.bin Dynamite
+
+476.bin Mega Salvador
+
+555.bin Island Ganado Body
+
+557.bin Island Ganado Head
+
+559.bin Island Ganado Neck
+
+560.bin Island Ganado Right hand
+
+561.bin Island Ganado Right hand
+
+562.bin Island Ganado Right hand
+
+563.bin Island Ganado Right hand
+
+564.bin Island Ganado Right hand
+
+565.bin Island Ganado Left hand
+
+566.bin Island Ganado Left hand
+
+567.bin Island Ganado Left hand
+
+568.bin Island Ganado Left hand
+
+569.bin Island Ganado Head Iron
+
+571.bin Island Ganado Headband
+
+573.bin Island Ganado Neck Weird
+
+575.bin Island Ganado Body Cover
+
+577.bin Island Ganado Body Cover 2
+
+579.bin Island Ganado Body
+
+581.bin Island Ganado Head
+
+583.bin Island Ganado Head
+
+585.bin Island Ganado Head
+
+587.bin Island Ganado Head full
+
+589.bin The small streaks that appear when the plaga comes out
+
+
+
+256.bin Giant Chainsaw
+
+258.bin Chainsaw
+
+351.bin Island Shield
+
+392.bin RPG
+
+394.bin Right Hand
+
+603.bin Krauser's hat
+
+606.bin Head Cover
+
+609.bin Cap
+
+614.bin Electronic Stick
+
+616.bin Axe
+
+620.bin Big Hammer
+
+622.bin Crossbow
+
+624.bin Arrow
+
+626.bin Flail
+
+629.bin Plaga
+
+
+
+em43
+
+======
+
+158.bin Dynamite
+
+555.bin Island Ganado Body
+
+557.bin Island Ganado Head
+
+559.bin Island Ganado Neck
+
+560.bin Island Ganado Right hand
+
+561.bin Island Ganado Right hand
+
+562.bin Island Ganado Right hand
+
+563.bin Island Ganado Right hand
+
+564.bin Island Ganado Right hand
+
+565.bin Island Ganado Left hand
+
+566.bin Island Ganado Left hand
+
+567.bin Island Ganado Left hand
+
+568.bin Island Ganado Left hand
+
+
+============================
