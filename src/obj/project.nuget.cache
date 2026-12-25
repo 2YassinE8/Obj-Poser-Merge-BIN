@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "B1KBLKP+lwI=",
+  "success": true,
+  "projectFilePath": "D:\\SteamLibrary\\steamapps\\common\\Resident Evil 4\\RE4 MODDING\\#7 Re4-UHD [SLD FILE]\\BY YAMENI\\Re4UhdToolkit\\src\\RE4_UHD_BIN_MERGE.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\BOTATO\\.nuget\\packages\\microsoft.netframework.referenceassemblies\\1.0.3\\microsoft.netframework.referenceassemblies.1.0.3.nupkg.sha512",
+    "C:\\Users\\BOTATO\\.nuget\\packages\\microsoft.netframework.referenceassemblies.net48\\1.0.3\\microsoft.netframework.referenceassemblies.net48.1.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

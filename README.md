@@ -1,167 +1,101 @@
 <div align="center">
 
-**English** | [العربية](README.ar.md)
+# RE4 UHD BIN + TPL Merge Tool
 
-# ObjPoser
+**Merge the parts of a Resident Evil 4 UHD model (body, head, neck, hands...) into one BIN + one TPL.**
 
-### Turn any T-Pose character `.obj` into a pose, edit every finger, toe and face bone, then export a posed OBJ or a rigged GLB.
+[English](README.md) | [العربية](README_AR.md)
 
+[![Build](https://github.com/YEMENI-modder/Re4UhdBinMerge/actions/workflows/build.yml/badge.svg)](https://github.com/YEMENI-modder/Re4UhdBinMerge/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Build](https://github.com/YEMENI-modder/ObjPoser/actions/workflows/build.yml/badge.svg)](https://github.com/YEMENI-modder/ObjPoser/actions/workflows/build.yml)
-![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4?logo=dotnet)
-![C#](https://img.shields.io/badge/C%23-WinForms-239120?logo=csharp)
-![Platform](https://img.shields.io/badge/platform-Windows-0078D6?logo=windows)
-![Dependencies](https://img.shields.io/badge/dependencies-none-brightgreen)
-[![Release](https://img.shields.io/github/v/release/YEMENI-modder/ObjPoser?include_prereleases)](https://github.com/YEMENI-modder/ObjPoser/releases)
-[![Stars](https://img.shields.io/github/stars/YEMENI-modder/ObjPoser?style=flat)](https://github.com/YEMENI-modder/ObjPoser/stargazers)
-[![Issues](https://img.shields.io/github/issues/YEMENI-modder/ObjPoser)](https://github.com/YEMENI-modder/ObjPoser/issues)
-[![Last commit](https://img.shields.io/github/last-commit/YEMENI-modder/ObjPoser)](https://github.com/YEMENI-modder/ObjPoser/commits/main)
-![AI written](https://img.shields.io/badge/code%20written%20by-Claude%20Sonnet%205.5-D97757)
+[![.NET Framework 4.8](https://img.shields.io/badge/.NET%20Framework-4.8-512BD4.svg)](https://dotnet.microsoft.com/download/dotnet-framework/net48)
+[![Platform](https://img.shields.io/badge/platform-Windows-0078D6.svg)](#requirements)
+[![Release](https://img.shields.io/github/v/release/YEMENI-modder/Re4UhdBinMerge?include_prereleases)](https://github.com/YEMENI-modder/Re4UhdBinMerge/releases)
+[![Made with Claude](https://img.shields.io/badge/code%20by-Claude%20Sonnet%205.5-D97757.svg)](#credits)
 
-<img src="docs/images/screenshot-main.png" alt="ObjPoser main window" width="900">
-
-*Main window with a Resident Evil 4 character model (see [Screenshots note](#screenshots-note)).*
+![Merged em15 villager with textures](docs/screenshot_merged_textured.png)
 
 </div>
 
----
+## What it does
+In RE4 UHD a character is split into several `.BIN` files (body, head, neck, hands, head cover...), each with a `.TPL` texture table. Putting them together by hand means fixing bone IDs, texture indexes and weight maps. This tool does it for you:
 
-## Table of contents
-[Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Restore a posed OBJ back to T-Pose](#restore-a-posed-obj-back-to-t-pose) · [Screenshots of all poses](#screenshots-of-all-poses) · [Poses](#poses) · [Skeleton](#skeleton-69-joints) · [Supported files](#supported-files) · [Build](#build) · [Tests and CI](#tests-and-ci) · [Limitations](#known-limitations) · [Credits](#credits-and-rights) · [License](#license)
+- merges the **TPL** files (identical textures are joined) and fixes the texture index of every material;
+- merges the **skeleton** (first part decides) and the **weight maps**, with the 255 weight-map limit handled;
+- optionally joins identical materials and puts transparent ones last;
+- writes `name.bin`, `name.tpl`, a text **report**, and a preview `.obj`, then **reads the result back** to check it;
+- shows a **3D preview with textures** (DDS and TGA) before and after the merge, no GPU needed.
 
-## Features
-- **Automatic rig with 69 joints**: spine, clavicles, arms, legs, **5 fingers x 3 bones per hand**, **5 toes per foot**, **jaw, eyes, eyelids, brows, nose and mouth corners**. It is fitted to the mesh from its proportions: no AI model, no internet, no install.
-- **18 built-in poses** (standing, attention, sitting, lying, kneeling, tied, hanging, facepalm...) + **9 extra poses as JSON files** (`poses/` folder: arms crossed, hanged, injured, stealth, sleeping, driving...) shown in a **pose gallery with thumbnails**.
-- **Deep editing**: pick any joint, edit rotation *and* translation with sliders, symmetric edit, undo / redo, mirror pose, blend two poses, hand presets, face expressions, save / load poses as JSON.
-- **Restore T-Pose**: bring a posed OBJ back to the exact original T-Pose.
-- **Screenshots of all poses** in one click (a sheet + one PNG per pose).
-- **Smart import**: detects up / front axes, warns when the file is not a T-Pose, detects the palm orientation.
-- **Skinning**: smoothed distance weights (UV-seam vertices are welded so they never tear), Linear Blend or **Dual Quaternion** skinning.
-- **Preview**: orbit / zoom, skeleton overlay, ghost of the original T-Pose, floor grid, wireframe, MTL colours and **textures (PNG, JPG, BMP, GIF, TIFF, TGA, DDS)**.
-- **Export**: posed **OBJ** (UVs, materials and groups are kept unchanged), **GLB** with skeleton + skin weights (pose applied, or an **animation T-Pose -> pose**), and **batch export** (many files x many poses).
-- Single `.exe`, **no dependencies** (the two texture libraries are bundled as MIT source code).
+Only the **UHD** BIN/TPL format is supported.
+
+## Two tools in one window
+This build contains a second tool, **ObjPoser** (T-Pose character poser: pose a humanoid `.obj`, edit fingers / toes / face, export posed OBJ or rigged GLB). The window opens on **BIN Merge**; use the **Tools** bar at the top to switch to **ObjPoser** and back (Ctrl+1 = BIN Merge, Ctrl+2 = ObjPoser). Each tool keeps its state while you switch. See `ObjPoser/README.md` for the ObjPoser manual and `docs/objposer/` for its screenshots.
+
+Command line: `RE4_UHD_BIN_MERGE.exe --gui --poser [model.obj]` opens the window directly on ObjPoser.
 
 ## Screenshots
-| Pose gallery | Edit every joint (fingers, toes, face...) |
+| Before: the 6 parts, one color each | After: merged result with textures |
 |---|---|
-| <img src="docs/images/screenshot-main.png" width="440"> | <img src="docs/images/screenshot-edit-joints.png" width="440"> |
-| **Rig tools** (DQS, weights, move joints) | **Export, restore and screenshots** |
-| <img src="docs/images/screenshot-rig.png" width="440"> | <img src="docs/images/screenshot-export.png" width="440"> |
+| ![parts](docs/screenshot_parts.png) | ![merged](docs/screenshot_merged_textured.png) |
 
-### All 27 poses (generated by the tool itself with *Screenshots of ALL poses*)
-<img src="docs/images/poses-sheet.png" alt="All poses" width="900">
+Example: the **em15** female villager = body `em15_453` + head `em15_455` + neck `em15_456` + head cover `em15_463` + hands `em15_444` and `em15_449`.
+(Screenshots were taken with the tool running under Mono; on Windows the fonts look slightly different.)
 
-### Screenshots note
-The screenshots use a character model from *Resident Evil 4* (&copy; CAPCOM) only to demonstrate the tool. **The model file is not part of this repository.** `samples/sample_tpose.obj` is a simple figure that you can use to try the tool.
+## Requirements
+Windows with **.NET Framework 4.8** (already included in Windows 10/11). Nothing to install.
 
-## Quick start
-1. Download `ObjPoser-windows.zip` from the [Releases](https://github.com/YEMENI-modder/ObjPoser/releases) page (or build it, see [Build](#build)) and run `ObjPoser.exe`. Requires Windows with .NET Framework 4.8 (included in current Windows 10 / 11).
-2. **Open OBJ**: pick a character standing in a T-Pose (arms horizontal). Try `samples/sample_tpose.obj`.
-3. Choose a pose in the **Poses** gallery. Fine-tune in **Edit joints** (rotation, translation, hand presets, face expressions).
-4. **Export posed OBJ** (or GLB). Done.
+## Download
+Get `RE4_UHD_BIN_MERGE.zip` from the [Releases](https://github.com/YEMENI-modder/Re4UhdBinMerge/releases) page and unzip it.
 
-Inside the tool the left side of the character is +X and the front is +Z. Mouse: drag = rotate, wheel = zoom.
+## How to use (window)
+1. Extract your model files (`.BIN` + `.TPL`).
+2. Click **Add BIN + TPL** (or drag the files onto the window). The TPL is searched automatically; use **Set TPL...** if it guessed wrong. Hands and necks are shared, so give them the TPL of the body they are merged with.
+3. Tick the parts to merge. **The first ticked part gives the skeleton.**
+4. *(Optional)* click **Textures folder** and pick the folder with the DDS/TGA files (for example the extracted `00000015` folder) to see the model textured.
+5. Choose the output name and press **MERGE**. Check the **Merged result** view and the log.
 
-| Shortcut | Action | Shortcut | Action |
-|---|---|---|---|
-| `Ctrl+O` | open OBJ | `Ctrl+Z` / `Ctrl+Y` | undo / redo |
-| `Ctrl+E` | export OBJ | `Ctrl+M` | mirror pose |
-| `Ctrl+G` | export GLB | `Ctrl+T` | restore T-Pose |
-| `F5` | screenshots of all poses | `F12` | screenshot of the view |
+The game only reads **DDS** and **TGA** textures, so those are the formats the preview reads. A texture is found as `0051.dds` / `0051.tga` (the TextureID from the TPL) inside the folder you picked, or inside a `00000015` sub-folder.
 
-## Restore a posed OBJ back to T-Pose
-<img src="docs/images/restore-demo.png" alt="Restore T-Pose demo" width="900">
+Mouse in the view: left drag = rotate, right drag = move, wheel = zoom, double click = reset.
 
-- When you export an OBJ, ObjPoser can embed the **original T-Pose** in it (comment lines starting with `# OBJPOSER-`, about +10 % file size; any OBJ viewer ignores them). Tick / untick *Embed T-Pose restore data* in **Export & View**.
-- **File > Restore T-Pose from a posed OBJ...** (`Ctrl+T`) writes the original T-Pose back, **exactly** (vertices and normals; faces, UVs and materials are untouched).
-- If the file has no restore data you can pick the **original T-Pose OBJ of the same model** (same vertex order) and the tool restores from it.
-- Opening a file that was posed by ObjPoser offers to load its original T-Pose directly.
-- Not possible: un-posing an arbitrary OBJ posed by other software, because the original shape is unknown.
-
-## Screenshots of all poses
-*File > Screenshots of all poses* (`F5`) or the button in **Export & View**: choose a folder and you get `poses_sheet.png` (all poses on one image, like the one above) plus `pose_01_...png`, `pose_02_...png`... one PNG per pose, rendered with your model (textures included when *Materials / textures* is on).
-
-## Poses
-| | | | |
-|---|---|---|---|
-| T-Pose (original) | Relaxed (arms down) | **Standing (natural)** | **Attention (military)** |
-| Sitting (chair) | Sitting (floor) | Kneeling | Lying on back (dead) |
-| Lying face down | Tied (hands behind, sitting) | Hanging (arms up) | Crouching |
-| Lying on side | Crawling (all fours) | Hands up (surrender) | Running |
-| **Facepalm (one hand)** | **Covering face (both hands)** | | |
-
-### Extra poses (JSON, `poses/` folder)
-These are **not built into the program**: ObjPoser loads every `*.json` file of the `poses` folder (next to `ObjPoser.exe`) when it starts. Preview images and details: [`poses/README.md`](poses/README.md).
-
-| | | |
-|---|---|---|
-| Arms crossed | Sitting - covering face (two hands) | Hanged corpse (rope) |
-| Hanged upside down (by the feet) | Injured (holding stomach) | Stealth peeking (around a wall) |
-| Sleeping (on the side) | Driving a car | Riding a motorbike / scooter |
-
-You can add your own: edit any pose, **Save pose (.json)**, and either **Load pose** it later or drop the file into the `poses` folder (it is then loaded automatically at every start).
-
-## Skeleton (69 joints)
-| Group | Joints |
-|---|---|
-| Body (19) | Hips, Spine, Chest, Neck, Head, L/R Clavicle, UpperArm, ForeArm, Hand, Thigh, Shin, Foot |
-| Face (10) | Jaw, L/R Eye, L/R Eyelid, L/R Brow, Nose, L/R Mouth corner |
-| Fingers (30) | Thumb, Index, Middle, Ring, Pinky x 3 bones x 2 hands |
-| Toes (10) | 5 toes x 2 feet |
-
-Hands, fingers and toes use a palm frame, so on every finger **Z = curl**. Face bones are estimated from the head geometry; many game models paint eyes and mouth on a texture, so those bones only move what the mesh actually contains (jaw, nose and brows usually work).
-
-## Supported files
-| | Formats |
-|---|---|
-| Model in | `.obj` (triangles / quads / n-gons, `v/vt/vn`, negative indices, `usemtl`, `.mtl`) |
-| Model out | posed `.obj`, `.glb` (glTF 2.0 binary with skeleton, weights, optional animation) |
-| Textures | `.png` `.jpg` `.bmp` `.gif` `.tif` (System.Drawing), `.tga` (**TGASharpLib**), `.dds` DXT1-5 + uncompressed (**DDSReaderSharp**) |
-| Poses | `.json` (see `Pose.ToJson`) |
-
-## Build
-Requirements: Windows, .NET Framework 4.8. **No NuGet packages.**
-
-- **Without Visual Studio**: run `build.bat` (uses the C# compiler that ships with Windows) -> `ObjPoser.exe`.
-- **Visual Studio / MSBuild**: open `src/ObjPoser.csproj` and build (target .NET Framework 4.8).
-- **Mono** (Linux / macOS): `mcs -target:winexe -r:System.Windows.Forms.dll -r:System.Drawing.dll -out:ObjPoser.exe src/*.cs src/ThirdParty/*.cs`
-
-## Tests and CI
+## Command line
 ```
-csc /out:selftest.exe tests\CoreSelfTest.cs src\Core.cs src\Skeleton.cs src\Pose.cs src\Skinner.cs src\Export.cs
-selftest.exe samples\sample_tpose.obj
+RE4_UHD_BIN_MERGE.exe recipe.merge.txt
+RE4_UHD_BIN_MERGE.exe -o merged  body.bin body.tpl  head.bin head.tpl  hand.bin hand.tpl
+options: --transparent-last  --no-join  --no-obj  --no-weight-limit
 ```
-The self-test checks axis detection, the T-Pose check, all poses incl. the extra JSON poses (LBS and DQS), pose JSON, mirror, OBJ export, restore-to-T-Pose and GLB containers; it returns exit code 0 when everything passes.
+A recipe (see [`Examples/`](Examples)):
+```
+Output: out/female
+Textures: 00000015
+Part: em15_453.BIN, em15_454.TPL
+Part: em15_455.BIN, em15_454.TPL
+Part: em15_463.BIN, em15_464.TPL
+Part: em15_444.BIN, em15_454.TPL, bone=12
+```
+`bone=N` = bone used by a rigid part (no weights) when other parts are weighted.
 
-The GitHub Actions workflow [`.github/workflows/build.yml`](.github/workflows/build.yml) builds the project on `windows-latest`, runs the self-test and uploads `ObjPoser-windows.zip`; pushing a tag like `v3.2.0` also publishes a GitHub release.
+## Build from source
+```
+dotnet build src/RE4_UHD_BIN_MERGE.csproj -c Release
+```
+GitHub Actions builds every push and attaches a zip to each release tag (`v1.0.0`...). Details for contributors and AI assistants: [AGENTS.md](AGENTS.md).
 
-AI agents and new contributors: read [`AGENTS.md`](AGENTS.md) (architecture, conventions, how to extend and test).
+## Known limits
+- The merged model has **not been tested inside the game yet**. Please report results in Issues.
+- With more than 255 weight maps the weights are rounded (tiny skinning change). Turn the option off if you use the Qingsheng DLL.
+- Preview textures: DXT1-5 / uncompressed DDS and TGA. DX10-header DDS (BC7...) is not supported.
+- The preview is a simple viewer: diffuse texture + opacity mask, flat lighting.
 
-## Known limitations
-- The rig is heuristic: it expects a standing humanoid with arms along the X axis. Loose clothing, long hair, creatures and very low-poly meshes may need joint tweaks (**Rig** tab: move joints, palm orientation, smoothing).
-- Skinning is a geometric approximation: expect some deformation at shoulders, armpits and hips in strong poses. Meshes are not subdivided.
-- DDS: DXT1-5 and common uncompressed formats (no BC4 / BC5 / BC7 / DX10 headers).
-- "Sitting" has no chair and "hanging" has no rope. GLB export is written in working space (Y-up, front +Z) without materials / textures.
-- Facepalm / face-covering angles were solved for a typical humanoid; fine-tune them for other proportions.
-- Restore T-Pose works for files posed by ObjPoser (embedded data) or with a reference T-Pose file.
-- Developed and tested on Mono (Linux, Xvfb) and with automated tests; please report Windows-specific problems in the [issues](https://github.com/YEMENI-modder/ObjPoser/issues).
+## Credits
+- **Tool by [YEMENI-modder](https://github.com/YEMENI-modder).**
+- **The code was written entirely by AI - Claude Sonnet 5.5 (Anthropic).** Claude Sonnet 5.5 did all the programming, the UI and the docs; YEMENI-modder directed the project and did all the testing.
+- BIN/TPL code: **JADERLINK** (RE4-UHD-BIN-TPL-TOOLS, MIT).
+- **TGASharpLib** - Alex Green (MIT) - reads TGA.
+- **DDSReaderSharp** - Alex Green (MIT), based on DDSReader.java by Kenji Sasaki (MIT) - reads DDS.
 
-## Credits and rights
-**Author / owner:** [**YEMENI-modder**](https://github.com/YEMENI-modder). Created and published by YEMENI-modder, &copy; 2026 YEMENI. Project ideas, requirements, feedback and **all testing** by YEMENI-modder.
-
-### AI disclosure
-> **The source code of this project was written entirely by an AI: Claude Sonnet 5.5 (by Anthropic).** Everything in this repository (the C# code, the rig, the skinning, the exporters, the UI, the tests, the CI workflow and the documentation) was generated by Claude Sonnet 5.5. YEMENI-modder did not write code by hand: he directed the work and ran the tests on real models.
-
-### Third-party libraries (MIT, bundled as source, unmodified)
-| Library | Used for | Author | Link |
-|---|---|---|---|
-| **TGASharpLib** | `.tga` textures | Alex Green (Zelenskyi Alexandr) | https://github.com/ALEXGREENALEX/TGASharpLib |
-| **DDSReaderSharp** | `.dds` textures | Alex Green (Zelenskyi Alexandr); port of `DDSReader.java` by Kenji Sasaki | https://github.com/ALEXGREENALEX/DDSReaderSharp |
-
-Full texts: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and the license files in [`src/ThirdParty/`](src/ThirdParty/).
-
-### Trademarks
-*Resident Evil* is a trademark and &copy; of CAPCOM Co., Ltd. This project is not affiliated with or endorsed by CAPCOM. ObjPoser does not contain or distribute any game asset.
+Full license texts: [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 ## License
-[MIT](LICENSE) &copy; 2026 YEMENI.
+[MIT](LICENSE) - Copyright (c) 2026 YEMENI.
+Resident Evil 4 is a trademark of Capcom. This is a fan-made tool; it contains no game files.
